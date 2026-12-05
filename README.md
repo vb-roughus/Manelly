@@ -495,6 +495,8 @@ Update: in Manelly unter **Einstellungen → Updates** «Aktualisieren & neu sta
 [Manelly aktualisieren](#manelly-aktualisieren)), oder von Hand `git pull` und das Skript erneut starten. Die
 Einstellungen liegen in `data/` und bleiben erhalten.
 
+Ohne Terminal, als App im Ordner «Programme»: siehe [Als Programm installieren (macOS)](#als-programm-installieren-macos).
+
 ## Schnellstart unter Windows
 
 Im Manelly-Ordner `scripts\start-windows.cmd` doppelklicken oder in PowerShell ausführen:
@@ -549,10 +551,51 @@ im Startmenü beendet es.
 - **Deinstallieren** (Einstellungen → Apps → Manelly, oder `-Uninstall`) entfernt Symbol, Startmenü, den Eintrag und das
   Programm; die Einstellungen in `data\` bleiben, falls Manelly zurückkommt. Mit `-InPlace` bleibt der Ordner ganz.
 
+## Als Programm installieren (macOS)
+
+Auch auf dem Mac läuft Manelly ohne Terminal, als App mit eigenem Symbol. Im Manelly-Ordner (aus `git clone`)
+`scripts/install-mac.command` im Finder doppelklicken (es öffnet sich im Terminal) oder im Terminal ausführen:
+
+```bash
+./scripts/install-mac.sh
+```
+
+Der Installer
+
+- richtet Node.js 22 über [Homebrew](https://brew.sh) ein (wie `start-mac.sh`) und prüft Git, das Manelly für seine
+  Updates braucht – fehlt es, bietet macOS die Befehlszeilenwerkzeuge an, die es mitbringen,
+- kopiert Manelly nach `~/Library/Application Support/Manelly` (ist Manelly schon aus diesem Ordner gelaufen, kommen
+  seine Einstellungen aus `data/` mit), installiert die Abhängigkeiten und baut es,
+- legt die Apps **«Manelly»** und **«Manelly beenden»** in den Ordner «Programme» (ohne Schreibrecht dort in den
+  eigenen, `~/Applications`), wo sie auch Launchpad und Spotlight finden,
+- zeigt «Manelly» im Finder – von dort lässt es sich ins Dock ziehen – und startet es.
+
+**Die App «Manelly»** öffnet <http://localhost:3000> im Browser. Läuft Manelly noch nicht, startet die App es zuerst –
+im Hintergrund, ohne Terminal. Solange es startet, zeigt ein kleines Fenster «Manelly wird gestartet …» und die letzte
+Meldung von Manelly; sobald es antwortet, öffnet sich der Browser. Mit «Stoppen» schliesst sich nur das Fenster,
+Manelly startet weiter; ein neuer Klick wartet auf diesen Start. Startet Manelly nicht (Port belegt, Node.js fehlt,
+Fehler beim Start, keine Antwort nach 90 Sekunden), sagt ein Fenster warum und zeigt auf Wunsch das Log. Was Manelly im
+Hintergrund meldet, steht in `data/manelly.log` und `manelly-error.log` (der vorherige Start in `….log.1`), was beim
+Starten geschah in `data/manelly-start.log`. Neu starten und aktualisieren unter Einstellungen → Updates geht wie
+gewohnt. **«Manelly beenden»** beendet es.
+
+- Beim ersten Start fragt macOS eventuell, ob «Manelly» Geräte im lokalen Netzwerk finden darf: erlauben, sonst
+  erreicht Manelly Jellyfin und den Agent nicht. Nachträglich unter Systemeinstellungen → Datenschutz & Sicherheit →
+  Lokales Netzwerk.
+- Anderer Port: `./scripts/install-mac.sh --port 3001` (steht danach als `PORT=3001` in der `.env` des Programmordners).
+- `--in-place` lässt den heruntergeladenen Ordner selbst den Programmordner sein, statt ihn zu kopieren.
+- Den Installer nochmals ausführen aktualisiert die Installation und die beiden Apps aus diesem Ordner; die
+  Einstellungen bleiben.
+- **Deinstallieren:** `./scripts/install-mac.sh --uninstall` beendet Manelly und entfernt die beiden Apps und das
+  Programm; die Einstellungen in `data/` bleiben, falls Manelly zurückkommt. Mit `--in-place` bleibt der Ordner ganz.
+  Wer nur die Apps in den Papierkorb legt, löscht das Programm in `~/Library/Application Support/Manelly` von Hand
+  (Finder → Gehe zu → Gehe zum Ordner …).
+
 ## Manelly aktualisieren
 
-Läuft Manelly über `scripts/start-mac.sh`, `scripts\start-windows.cmd` oder das Desktop-Symbol unter Windows
-([Als Programm installieren](#als-programm-installieren-windows)), aktualisiert es sich unter
+Läuft Manelly über `scripts/start-mac.sh`, `scripts\start-windows.cmd`, das Desktop-Symbol unter Windows
+([Als Programm installieren](#als-programm-installieren-windows)) oder die App auf dem Mac
+([macOS](#als-programm-installieren-macos)), aktualisiert es sich unter
 **Einstellungen → Updates** (unten links im Menü) selbst. **«Alles aktualisieren»** zuoberst aktualisiert Manelly und
 den Agent gleichzeitig; jeder für sich geht mit seinem eigenen «Aktualisieren & neu starten»:
 
